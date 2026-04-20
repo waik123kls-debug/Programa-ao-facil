@@ -1,0 +1,1159 @@
+:root {
+  --bg: #020b12;
+  --bg-deep: #061723;
+  --surface: rgba(7, 20, 31, 0.82);
+  --surface-strong: rgba(5, 15, 24, 0.94);
+  --surface-soft: rgba(11, 31, 44, 0.72);
+  --surface-glass: rgba(8, 25, 37, 0.62);
+  --paper: rgba(8, 23, 35, 0.84);
+  --paper-strong: rgba(6, 18, 29, 0.96);
+  --ink: #ecf7ff;
+  --ink-soft: #8ca7b7;
+  --ink-dim: #6a8594;
+  --line: rgba(109, 228, 255, 0.14);
+  --line-strong: rgba(109, 228, 255, 0.3);
+  --accent: #46e2ff;
+  --accent-strong: #17b9ea;
+  --accent-soft: #7bf7c8;
+  --accent-warm: #ff8a3d;
+  --accent-violet: #7488ff;
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.46);
+  --glow: 0 0 0 1px rgba(109, 228, 255, 0.14), 0 0 30px rgba(70, 226, 255, 0.12);
+  --radius-xl: 34px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --sidebar-width: 330px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Aptos", "Segoe UI Variable Text", "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(70, 226, 255, 0.18), transparent 22%),
+    radial-gradient(circle at 84% 10%, rgba(116, 136, 255, 0.16), transparent 28%),
+    radial-gradient(circle at 55% 100%, rgba(255, 138, 61, 0.14), transparent 24%),
+    linear-gradient(180deg, #04111a 0%, #061420 38%, #041018 100%);
+  min-height: 100vh;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    linear-gradient(rgba(113, 209, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 209, 255, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 26%, transparent 82%);
+  opacity: 0.7;
+}
+
+body::after {
+  background:
+    linear-gradient(transparent 0%, rgba(2, 11, 18, 0.34) 48%, transparent 100%),
+    radial-gradient(circle at center, rgba(70, 226, 255, 0.06), transparent 62%);
+  mix-blend-mode: screen;
+}
+
+a {
+  color: inherit;
+}
+
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--accent-warm));
+  box-shadow: 0 0 18px rgba(70, 226, 255, 0.8);
+}
+
+.page-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.sidebar-scrim {
+  display: none;
+}
+
+.sidebar-panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 1rem;
+  z-index: 40;
+}
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  height: calc(100vh - 2rem);
+  padding: 1.3rem;
+  background:
+    linear-gradient(180deg, rgba(9, 29, 43, 0.94), rgba(5, 18, 29, 0.88)),
+    rgba(10, 23, 35, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  box-shadow: var(--shadow), var(--glow);
+  backdrop-filter: blur(20px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(123, 247, 200, 0.18);
+  border-radius: 18px;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #eefcff;
+  background:
+    radial-gradient(circle at top, rgba(123, 247, 200, 0.24), transparent 60%),
+    linear-gradient(145deg, rgba(8, 58, 84, 0.98), rgba(19, 146, 186, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 24px rgba(70, 226, 255, 0.28);
+  animation: pulseGlow 5s ease-in-out infinite;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 0.14rem;
+}
+
+.brand-copy span,
+.sidebar-section-title,
+.eyebrow,
+.topbar-copy span,
+.cover-badge,
+.highlight-card span,
+.code-label,
+.terminal-label,
+.signal-chip,
+.outline-header span {
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.brand-copy span {
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+}
+
+.brand-copy strong {
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.08;
+}
+
+.sidebar-note {
+  margin: 0;
+  padding: 1rem 1.05rem;
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(70, 226, 255, 0.14), rgba(123, 247, 200, 0.08)),
+    rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(109, 228, 255, 0.12);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.sidebar-section-title {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+
+.chapter-nav {
+  display: grid;
+  gap: 0.55rem;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 0.15rem;
+}
+
+.chapter-nav::-webkit-scrollbar,
+.chapter-overview::-webkit-scrollbar,
+.code-block::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.chapter-nav::-webkit-scrollbar-thumb,
+.chapter-overview::-webkit-scrollbar-thumb,
+.code-block::-webkit-scrollbar-thumb {
+  background: rgba(109, 228, 255, 0.28);
+  border-radius: 999px;
+}
+
+.nav-link {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  align-items: start;
+  text-decoration: none;
+  padding: 0.92rem 1rem;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015)),
+    rgba(0, 0, 0, 0.08);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, var(--accent), transparent);
+  opacity: 0;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(109, 228, 255, 0.18);
+  background:
+    linear-gradient(135deg, rgba(70, 226, 255, 0.08), rgba(123, 247, 200, 0.04)),
+    rgba(255, 255, 255, 0.03);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+  outline: none;
+}
+
+.nav-link.is-active {
+  border-color: rgba(109, 228, 255, 0.32);
+  background:
+    linear-gradient(135deg, rgba(70, 226, 255, 0.14), rgba(123, 247, 200, 0.06)),
+    rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(109, 228, 255, 0.06), 0 0 26px rgba(70, 226, 255, 0.12);
+}
+
+.nav-link.is-active::after {
+  opacity: 1;
+}
+
+.nav-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(109, 228, 255, 0.16);
+  background: rgba(70, 226, 255, 0.08);
+  color: var(--accent-soft);
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.nav-text {
+  color: #d9edf7;
+  font-size: 0.95rem;
+  line-height: 1.46;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(109, 228, 255, 0.1);
+}
+
+.sidebar-footer p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.main-panel {
+  padding: 1rem 1rem 3rem 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0.8rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(1100px, calc(100vw - 3rem));
+  margin: 0 auto 1rem;
+  padding: 0.9rem 1rem;
+  background: rgba(5, 18, 29, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32), 0 0 20px rgba(70, 226, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(109, 228, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(70, 226, 255, 0.08);
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.topbar-copy {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.topbar-copy span {
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+}
+
+.topbar-copy strong {
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 1rem;
+}
+
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.76rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(123, 247, 200, 0.14);
+  text-decoration: none;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  color: #f6feff;
+  background: linear-gradient(135deg, rgba(23, 185, 234, 0.76), rgba(70, 226, 255, 0.3));
+  box-shadow: 0 0 22px rgba(70, 226, 255, 0.16);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+  gap: 1.25rem;
+  width: min(1100px, calc(100vw - 3rem));
+  margin: 0 auto 1.25rem;
+}
+
+.hero-copy,
+.hero-card,
+.highlight-card,
+.chapter,
+.footer-panel {
+  background:
+    linear-gradient(180deg, rgba(8, 22, 35, 0.86), rgba(5, 16, 25, 0.88)),
+    var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy,
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.hero-copy::before,
+.hero-card::before,
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--accent-warm));
+}
+
+.hero-copy::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -120px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70, 226, 255, 0.18) 0%, rgba(70, 226, 255, 0) 66%);
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -70px -90px auto;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123, 247, 200, 0.14), rgba(123, 247, 200, 0) 68%);
+}
+
+.eyebrow {
+  margin: 0 0 0.95rem;
+  font-size: 0.78rem;
+  color: var(--accent-soft);
+}
+
+.hero-title {
+  margin: 0;
+  max-width: 11ch;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: clamp(2.9rem, 5.4vw, 5.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: #effcff;
+  text-shadow: 0 0 28px rgba(70, 226, 255, 0.16);
+}
+
+.hero-subtitle {
+  margin: 1rem 0 0;
+  max-width: 58ch;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.82;
+}
+
+.signal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.15rem 0 0;
+}
+
+.signal-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(109, 228, 255, 0.14);
+  background: rgba(70, 226, 255, 0.08);
+  color: #d7fbff;
+  font-size: 0.68rem;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.35rem 0 0;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(109, 228, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.82rem;
+  margin: 1.5rem 0 1.2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.button:hover,
+.button:focus-visible,
+.topbar-link:hover,
+.topbar-link:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), 0 0 28px rgba(70, 226, 255, 0.12);
+  outline: none;
+}
+
+.button-primary {
+  color: #f6feff;
+  background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+  box-shadow: 0 0 24px rgba(70, 226, 255, 0.16);
+}
+
+.button-secondary {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(109, 228, 255, 0.14);
+}
+
+.hero-terminal {
+  position: relative;
+  margin: 0 0 1.45rem;
+  padding: 1rem 1rem 1.05rem;
+  border: 1px solid rgba(109, 228, 255, 0.16);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(3, 10, 17, 0.92), rgba(7, 20, 31, 0.86)),
+    rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.terminal-label {
+  display: inline-flex;
+  margin-bottom: 0.8rem;
+  color: var(--accent-soft);
+  font-size: 0.66rem;
+}
+
+.hero-terminal code {
+  display: block;
+  color: #dafdff;
+  background: none;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  white-space: normal;
+}
+
+.hero-terminal p {
+  margin: 0.85rem 0 0;
+  color: var(--ink-dim);
+  font-size: 0.93rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.stat {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(109, 228, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)),
+    rgba(0, 0, 0, 0.14);
+}
+
+.stat::before {
+  content: "";
+  position: absolute;
+  inset: auto 1rem 0.9rem auto;
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(123, 247, 200, 0.5));
+}
+
+.stat strong {
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #f1feff;
+}
+
+.stat span {
+  color: var(--ink-soft);
+  font-size: 0.91rem;
+}
+
+.cover-mock {
+  position: relative;
+  padding: 1.35rem;
+  border-radius: 28px;
+  border: 1px solid rgba(109, 228, 255, 0.16);
+  color: #f7fdff;
+  background:
+    linear-gradient(rgba(109, 228, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 228, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at top right, rgba(123, 247, 200, 0.16), transparent 36%),
+    linear-gradient(145deg, rgba(5, 30, 43, 0.98), rgba(10, 51, 74, 0.98) 52%, rgba(33, 93, 116, 0.98) 100%);
+  background-size: 24px 24px, 24px 24px, auto, auto;
+  overflow: hidden;
+}
+
+.cover-mock::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+}
+
+.cover-mock::after {
+  content: "";
+  position: absolute;
+  right: -38px;
+  bottom: -38px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70, 226, 255, 0.2) 0%, rgba(70, 226, 255, 0) 68%);
+}
+
+.cover-badge {
+  display: inline-flex;
+  padding: 0.38rem 0.74rem;
+  border-radius: 999px;
+  border: 1px solid rgba(123, 247, 200, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent-soft);
+  font-size: 0.66rem;
+}
+
+.cover-mock h2 {
+  position: relative;
+  z-index: 1;
+  margin: 1rem 0 0.75rem;
+  max-width: 10ch;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.cover-mock p {
+  position: relative;
+  z-index: 1;
+  max-width: 34ch;
+  margin: 0;
+  color: rgba(236, 247, 255, 0.78);
+  line-height: 1.72;
+}
+
+.cover-status {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.cover-status-item {
+  padding: 0.8rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 16, 25, 0.44);
+}
+
+.cover-status-item strong {
+  display: block;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 0.83rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #f0fdff;
+}
+
+.cover-status-item span {
+  display: block;
+  margin-top: 0.32rem;
+  color: rgba(236, 247, 255, 0.68);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.cover-tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.cover-tags span {
+  padding: 0.45rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  color: #dff9ff;
+}
+
+.outline-panel {
+  margin-top: 1rem;
+}
+
+.outline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.outline-header h3,
+.outline-header span {
+  margin: 0;
+}
+
+.outline-header h3 {
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 1rem;
+}
+
+.outline-header span {
+  color: var(--ink-dim);
+  font-size: 0.76rem;
+}
+
+.chapter-overview {
+  display: grid;
+  gap: 0.75rem;
+  max-height: 340px;
+  overflow: auto;
+  padding-right: 0.15rem;
+}
+
+.overview-link {
+  display: block;
+  padding: 1rem 1rem 0.95rem;
+  border-radius: 20px;
+  border: 1px solid rgba(109, 228, 255, 0.12);
+  text-decoration: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)),
+    rgba(0, 0, 0, 0.12);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.overview-link:hover,
+.overview-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(109, 228, 255, 0.22);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.24);
+  outline: none;
+}
+
+.overview-link strong {
+  display: block;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 0.98rem;
+}
+
+.overview-link p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(1100px, calc(100vw - 3rem));
+  margin: 0 auto 1.25rem;
+}
+
+.highlight-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem;
+  border-radius: 26px;
+}
+
+.highlight-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -40px -40px auto;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70, 226, 255, 0.14), rgba(70, 226, 255, 0) 70%);
+}
+
+.highlight-card span {
+  position: relative;
+  display: inline-flex;
+  margin-bottom: 0.85rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(109, 228, 255, 0.14);
+  background: rgba(70, 226, 255, 0.07);
+  color: var(--accent-soft);
+  font-size: 0.66rem;
+}
+
+.highlight-card h3 {
+  position: relative;
+  margin: 0 0 0.55rem;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 1.18rem;
+}
+
+.highlight-card p {
+  position: relative;
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.book-content {
+  width: min(1100px, calc(100vw - 3rem));
+  margin: 0 auto;
+}
+
+.chapter {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.45rem, 3vw, 2.4rem);
+  border-radius: var(--radius-xl);
+  margin-bottom: 1.15rem;
+}
+
+.chapter::after {
+  content: attr(data-order);
+  position: absolute;
+  top: 1.1rem;
+  right: 1.2rem;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  color: rgba(109, 228, 255, 0.08);
+  pointer-events: none;
+}
+
+.chapter h1,
+.chapter h2,
+.chapter h3 {
+  scroll-margin-top: 8rem;
+}
+
+.chapter h1 {
+  position: relative;
+  margin: 0 0 1rem;
+  padding-right: 4rem;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: clamp(2rem, 3vw, 2.9rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #eefcff;
+}
+
+.chapter h2,
+.chapter h3 {
+  position: relative;
+  display: inline-block;
+  color: #def9ff;
+}
+
+.chapter h2 {
+  margin: 1.9rem 0 0.8rem;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 1.34rem;
+}
+
+.chapter h3 {
+  margin: 1.45rem 0 0.6rem;
+  font-family: "Bahnschrift", "Aptos Display", "Trebuchet MS", sans-serif;
+  font-size: 1.05rem;
+}
+
+.chapter h2::before,
+.chapter h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.22rem;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.chapter p,
+.chapter li,
+.chapter blockquote {
+  color: #d7eaf4;
+  font-size: 1.02rem;
+  line-height: 1.84;
+}
+
+.chapter p {
+  margin: 0 0 1rem;
+}
+
+.chapter ul,
+.chapter ol {
+  margin: 0.35rem 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.chapter li {
+  margin: 0.38rem 0;
+}
+
+.chapter strong {
+  color: #f0fdff;
+}
+
+.chapter hr {
+  margin: 1.8rem 0 0;
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(109, 228, 255, 0), rgba(109, 228, 255, 0.22), rgba(109, 228, 255, 0));
+}
+
+.chapter blockquote {
+  margin: 1.35rem 0;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 18px 18px 0;
+  background: rgba(70, 226, 255, 0.08);
+}
+
+.chapter code {
+  padding: 0.14rem 0.4rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(109, 228, 255, 0.12);
+  background: rgba(70, 226, 255, 0.08);
+  color: #ddf9ff;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+}
+
+.code-block {
+  position: relative;
+  margin: 1.1rem 0 1.35rem;
+  border-radius: 24px;
+  overflow: auto;
+  border: 1px solid rgba(109, 228, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(3, 12, 19, 0.98), rgba(7, 19, 29, 0.98)),
+    #071118;
+  color: #eefbff;
+}
+
+.code-block::before {
+  content: "";
+  position: sticky;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 40px;
+  background:
+    radial-gradient(circle at 22px 20px, rgba(255, 138, 61, 0.85) 0 4px, transparent 5px),
+    radial-gradient(circle at 40px 20px, rgba(123, 247, 200, 0.85) 0 4px, transparent 5px),
+    radial-gradient(circle at 58px 20px, rgba(70, 226, 255, 0.85) 0 4px, transparent 5px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  border-bottom: 1px solid rgba(109, 228, 255, 0.08);
+}
+
+.code-label {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: rgba(236, 247, 255, 0.56);
+  font-size: 0.68rem;
+}
+
+.code-block code {
+  display: block;
+  min-width: max-content;
+  padding: 0.95rem 1.05rem 1.2rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  font-size: 0.93rem;
+  line-height: 1.76;
+  white-space: pre;
+}
+
+.footer-panel {
+  width: min(1100px, calc(100vw - 3rem));
+  margin: 0 auto;
+  padding: 1.35rem;
+  border-radius: 28px;
+}
+
+.footer-panel p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.noscript-card {
+  width: min(760px, calc(100vw - 3rem));
+  margin: 2rem auto;
+  padding: 1.1rem 1.2rem;
+  border-radius: 18px;
+  background: rgba(8, 24, 37, 0.95);
+  border: 1px solid rgba(109, 228, 255, 0.14);
+  box-shadow: var(--shadow);
+}
+
+#book-source {
+  display: none;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 0 18px rgba(70, 226, 255, 0.18);
+  }
+
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 0 34px rgba(70, 226, 255, 0.34);
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero,
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    max-width: 100%;
+  }
+
+  .chapter-overview {
+    max-height: none;
+  }
+
+  .cover-status {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(2, 11, 18, 0.7);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  .sidebar-scrim.is-visible {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .sidebar-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(88vw, 360px);
+    max-width: 100%;
+    transform: translateX(-102%);
+    transition: transform 0.24s ease;
+  }
+
+  .sidebar-panel.is-open {
+    transform: translateX(0);
+  }
+
+  .main-panel {
+    padding: 0.85rem 0.75rem 2.4rem;
+  }
+
+  .topbar,
+  .hero,
+  .highlights,
+  .book-content,
+  .footer-panel,
+  .noscript-card {
+    width: min(1100px, calc(100vw - 1.5rem));
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 0.72rem 0.85rem;
+  }
+
+  .topbar-link {
+    display: none;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter {
+    padding: 1.22rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.55rem, 11vw, 3.45rem);
+  }
+
+  .chapter h1 {
+    padding-right: 0;
+  }
+
+  .chapter::after {
+    display: none;
+  }
+}
